@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers n ≥ 2 and k ≥ 1",
+      "id": "domain",
+      "lean_fragment": "∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "ψ(n) = ∏ p^(a−1)(p+1), with one factor for each distinct prime divisor p.",
+      "id": "dedekind-psi",
+      "lean_fragment": "let psi : ℕ := n.primeFactors.prod (fun p => p ^ (n.factorization p - 1) * (p + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "φ is Euler’s totient",
+      "id": "totient",
+      "lean_fragment": "let a : ℝ := Nat.totient n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "b = ψ(n)",
+      "id": "psi-cast",
+      "lean_fragment": "let b : ℝ := psi",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "σ is the sum of the positive divisors",
+      "id": "sigma",
+      "lean_fragment": "let c : ℝ := ArithmeticFunction.sigma 1 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let x = a^k, y = b^k, and z = c^k.",
+      "id": "powers",
+      "lean_fragment": "let x : ℝ := a ^ k\n  let y : ℝ := b ^ k\n  let z : ℝ := c ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(x + y + z) · (1 / x + 1 / y + 1 / z) ≥ (5 · (n^2 - 1)^k + 2 · (n + 1)^(2 · k) + 2 · (n - 1)^(2 · k)) / ((n^2 - 1)^k).",
+      "id": "inequality",
+      "lean_fragment": "(x + y + z) * (1 / x + 1 / y + 1 / z) ≥\n    (5 * (N ^ 2 - 1) ^ k + 2 * (N + 1) ^ (2 * k) + 2 * (N - 1) ^ (2 * k)) /\n      (N ^ 2 - 1) ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The inequality is interpreted over the real numbers.",
+      "id": "real-domain",
+      "lean_fragment": "let N : ℝ := n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2326e619fc43c27882c25809c528e99beb3e15ac",
+  "reading": {
+    "en": {
+      "contribution": "The target records the complete two-parameter inequality in §2 Conjecture 1 of arXiv:2606.12484v1 over the reals, with the arithmetic functions from §1.",
+      "credit": "S. I. Dimitrov stated the conjecture and proved the k=1 case in Theorem 1. Remark 1 states k=2 and k=3. The cited external Lean development records Michael Mazur as the human requester and OpenAI Codex as developing and testing the proof and Lean formalization.",
+      "motivation": "Dimitrov studies lower bounds for expressions built from the totient, Dedekind psi, and the sum of divisors. This conjecture asks for a bound on the product of the sum of their powers and the sum of the reciprocal powers.",
+      "statement": "For every pair of integers n ≥ 2 and k ≥ 1, set a = φ(n), b = ψ(n), and c = σ(n). Let x = a^k, y = b^k, and z = c^k. Then (x + y + z) · (1 / x + 1 / y + 1 / z) ≥ (5 · (n^2 - 1)^k + 2 · (n + 1)^(2 · k) + 2 · (n - 1)^(2 · k)) / ((n^2 - 1)^k).",
+      "title": "Dimitrov’s Conjecture 1 on products of sums and reciprocal sums of powered arithmetic functions"
+    },
+    "zh": {
+      "contribution": "Lean 目标在实数上完整记录 arXiv:2606.12484v1 第 2 节猜想 1 的双参数不等式，三种算术函数对应第 1 节。",
+      "credit": "S. I. Dimitrov 提出猜想，在定理 1 证明 k=1，并在注 1 陈述 k=2、3 的情形。所引独立 Lean 项目的来源记录署名 Michael Mazur 为发起者，OpenAI Codex 负责推导、测试与 Lean 形式化。",
+      "motivation": "Dimitrov 研究欧拉函数、戴德金 ψ 函数与正因数和所组成的表达式的下界。这一猜想给出三种函数值的幂之和与倒数幂之和的乘积下界。",
+      "statement": "对任意整数 n ≥ 2、k ≥ 1，令 a = φ(n)、b = ψ(n)、c = σ(n)。取 x = a^k、y = b^k、z = c^k。则 (x + y + z) · (1 / x + 1 / y + 1 / z) ≥ (5 · (n^2 - 1)^k + 2 · (n + 1)^(2 · k) + 2 · (n - 1)^(2 · k)) / ((n^2 - 1)^k)。",
+      "title": "Dimitrov 关于三种算术函数幂的和与倒数和乘积的猜想 1"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-223401-A1F5-DimitrovReciprocalPowersConjecture1",
+  "review_scope": {
+    "boundary_cases": "n = 2 and k = 1 are included. At n = 2, φ, ψ and σ are 1, 3 and 3, and N²−1 = 3. Prime divisors with exponent 1 give exponent 0 in ψ. n = 0 and 1 and k = 0 lie outside the source hypotheses.",
+    "correspondence": {
+      "conclusion": "The product of the three powers’ sum and their reciprocal sum is the left side. On the right, the numerator terms are 5(N²−1)^k, 2(N+1)^(2k), and 2(N−1)^(2k), and the denominator is (N²−1)^k. The inclusive lower bound ≥ preserves equality.",
+      "correspondence": "The frozen README introduces x, y and z as abbreviations for φ(n)^k, ψ(n)^k and σ(n)^k. Substituting those three definitions and N = (n : ℝ) gives precisely the displayed conjecture. The Chinese statement and definitions preserve the same domain and formula.",
+      "definitions": "In §1, the exact Dedekind product is \\psi(n)=\\prod_{i=1}^{k}p_{i}^{a_{i}-1}(p_{i}+1)\\,,\\hskip 20.00003pt\\psi(1)=1. The paper calls φ “the number of integers up to n that are relatively prime to n” and σ “the sum-of-divisors function.” Lean uses Nat.totient, a product over the distinct prime divisors with exponent n.factorization p - 1, and ArithmeticFunction.sigma 1. The locals a, b and c cast those three values into ℝ. The locals x, y and z raise them separately to k.",
+      "hypotheses": "Both n and k are universally quantified. The integer lower bounds n ≥ 2 and k ≥ 1 make the natural-number representation equivalent, with every pair represented. There is no relationship between n and k.",
+      "reviewer": "site-review-vt3m8X1asjphxKVwgxMd6X5COzshOzpNirHdxq-nz08",
+      "scope": "This registration covers the full inequality in §2 Conjecture 1. Theorem 1 establishes k = 1, and Remark 1 states k = 2 and 3. The v1 paper presents the general case as a conjecture. The separate formalization is credited to the project directed by Michael Mazur with proof and Lean development by OpenAI Codex, as recorded at its fixed commit.",
+      "source_statement": "S. I. Dimitrov, arXiv:2606.12484v1, §2 Conjecture 1 (PDF p. 3). “For every integers k ≥ 1 and n ≥ 2, we have” is followed by the display \\big(\\varphi^{k}(n)+\\psi^{k}(n)+\\sigma^{k}(n)\\big)\\left(\\frac{1}{\\varphi^{k}(n)}+\\frac{1}{\\psi^{k}(n)}+\\frac{1}{\\sigma^{k}(n)}\\right)\\geq\\frac{5(n^{2}-1)^{k}+2(n+1)^{2k}+2(n-1)^{2k}}{(n^{2}-1)^{k}}\\,.."
+    },
+    "dependencies": "Target.lean imports Mathlib, using its totient, prime factorization, divisor sum and real arithmetic. The target depends only on those definitions. Theorem 1 and Remark 1 document the source’s special cases.",
+    "domains": "The quantified values, the factorization multiplicities, and all exponents are natural numbers. The positive integer values of φ, ψ and σ and the argument n are embedded in ℝ before evaluating the expression. Using ℝ preserves order and division on these values.",
+    "nonvacuity": "The pair (n,k) = (2,1) is admissible and attains equality at 35/3. For every n ≥ 2, the totient counts 1, each Dedekind product factor is positive, and 1 divides n. Powers of the three values and of N²−1 are positive, so all four divisions agree with the ordinary fractions in the paper.",
+    "preparer": "site-publication-2326e619fc43c27882c25809c528e99beb3e15ac",
+    "reviewer": "site-review-vt3m8X1asjphxKVwgxMd6X5COzshOzpNirHdxq-nz08",
+    "source_sha256": "d00cedaaa8c644e3aab2d2676940de847335fd2ad5ffc26cfe14a9ea8ac28620",
+    "target_digest": "631410f809ecfd502ef367cde0bceef46a888913d2d725a38622f1c8234f6998"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. I. Dimitrov"
+    ],
+    "locator": "arXiv:2606.12484v1, §2, Conjecture 1.",
+    "path": "README.md",
+    "prior_credit": "S. I. Dimitrov proposed Conjecture 1 and proved k = 1 in Theorem 1. Remark 1 states the cases k = 2 and k = 3. The independent Lean development directed by Michael Mazur, with proof discovery and Lean formalization by OpenAI Codex as disclosed by the project, proves the full range.",
+    "revision": "2326e619fc43c27882c25809c528e99beb3e15ac",
+    "sha256": "d00cedaaa8c644e3aab2d2676940de847335fd2ad5ffc26cfe14a9ea8ac28620"
+  },
+  "source_digest": "d00cedaaa8c644e3aab2d2676940de847335fd2ad5ffc26cfe14a9ea8ac28620",
+  "sources": {
+    "README.md": {
+      "sha256": "d00cedaaa8c644e3aab2d2676940de847335fd2ad5ffc26cfe14a9ea8ac28620"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ n : ℕ, 2 ≤ n → ∀ k : ℕ, 1 ≤ k →\n  let psi : ℕ := n.primeFactors.prod (fun p => p ^ (n.factorization p - 1) * (p + 1))\n  let a : ℝ := Nat.totient n\n  let b : ℝ := psi\n  let c : ℝ := ArithmeticFunction.sigma 1 n\n  let N : ℝ := n\n  let x : ℝ := a ^ k\n  let y : ℝ := b ^ k\n  let z : ℝ := c ^ k\n  (x + y + z) * (1 / x + 1 / y + 1 / z) ≥\n    (5 * (N ^ 2 - 1) ^ k + 2 * (N + 1) ^ (2 * k) + 2 * (N - 1) ^ (2 * k)) /\n      (N ^ 2 - 1) ^ k\n)\n",
+    "state": "preparing",
+    "target_digest": "631410f809ecfd502ef367cde0bceef46a888913d2d725a38622f1c8234f6998"
+  },
+  "target_id": "proposition"
+}
