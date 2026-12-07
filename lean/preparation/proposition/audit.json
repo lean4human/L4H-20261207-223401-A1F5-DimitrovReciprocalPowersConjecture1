@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Includes n=2 and k=1. Excludes n=0,1 and k=0.",
+      "clause": "domain",
+      "conclusion": "Swapping the order of independent universal quantifiers preserves the statement.",
+      "definitions": "Integer pairs satisfying the lower bounds correspond bijectively to naturals satisfying the same bounds.",
+      "dependencies": "The natural orders embed in the integer order.",
+      "hypotheses": "Paper §2 “For every integers k ≥ 1 and n ≥ 2, we have” agrees with both nonstrict guards.",
+      "nonvacuity": "The pair (2,1) satisfies both guards.",
+      "quantifiers": "All n and all k, with independent universal quantifiers.",
+      "scope_and_credit": "Both guards come from Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For aᵢ=1 the exponent is zero, giving p+1. No natural subtraction truncation changes the exponent.",
+      "clause": "dedekind-psi",
+      "conclusion": "The natural-number product is exactly ψ(n) from §1.",
+      "definitions": "For each p in n.primeFactors, n.factorization p is the multiplicity aᵢ in §1. The factor is p^(aᵢ−1)(p+1).",
+      "dependencies": "Mathlib’s Nat.primeFactors and Nat.factorization represent the support and values of the factorization.",
+      "hypotheses": "n ≥ 2 ensures a canonical factorization of a nonzero n, and every indexed prime has multiplicity at least 1.",
+      "nonvacuity": "Every factor is positive. At n=2 the one factor is 3.",
+      "quantifiers": "Uses the same n for the product, once per distinct prime divisor.",
+      "scope_and_credit": "Uses Dimitrov’s §1 product definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the allowed boundary n=2, only the integer 1 is counted, giving a=1.",
+      "clause": "totient",
+      "conclusion": "The local a is exactly Dimitrov’s φ(n) embedded in ℝ.",
+      "definitions": "The natural totient counts natural numbers less than n coprime to n. For n≥2, 0 and n are both excluded by coprimality, so this counts the same positive integers as §1.",
+      "dependencies": "Nat.totient and the standard natural-to-real cast.",
+      "hypotheses": "n≥2 gives a positive totient.",
+      "nonvacuity": "For every n≥2, the integer 1 is counted, making the totient strictly positive.",
+      "quantifiers": "Uses the same arbitrary n throughout.",
+      "scope_and_credit": "Uses Euler’s totient as specified by Dimitrov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 the Dedekind product is 2^0 · (2+1), which casts to 3 in ℝ.",
+      "clause": "psi-cast",
+      "conclusion": "The cast preserves the product value for subsequent powers and division.",
+      "definitions": "b is the real embedding of the natural-number product defined above.",
+      "dependencies": "Only the ψ product and the natural-to-real cast are used here.",
+      "hypotheses": "n≥2 ensures the factors defining ψ(n) are positive.",
+      "nonvacuity": "b is positive for every allowed n.",
+      "quantifiers": "Uses ψ at the same arbitrary n.",
+      "scope_and_credit": "Implements the ψ(n) term of Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 the divisors 1 and 2 give c=3.",
+      "clause": "sigma",
+      "conclusion": "The local c is exactly the paper’s σ(n) embedded in ℝ before exponentiation.",
+      "definitions": "ArithmeticFunction.sigma 1 n is the sum of d^1 over the positive divisors of n. This is §1 σ(n), also given in the paper by the product of geometric sums.",
+      "dependencies": "Mathlib’s ArithmeticFunction.sigma_one_apply gives the sum over the divisors.",
+      "hypotheses": "n≥2 ensures n is positive and its divisor finset contains 1.",
+      "nonvacuity": "The divisor 1 contributes 1 to the sum.",
+      "quantifiers": "Uses σ at the same arbitrary n.",
+      "scope_and_credit": "Uses the ordinary divisor sum of §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 these are the original function values.",
+      "clause": "powers",
+      "conclusion": "The locals x, y and z equal the three powered values in both factors of the product.",
+      "definitions": "The paper writes φ^k(n), ψ^k(n), and σ^k(n). Lean raises each real function value separately to the natural exponent k.",
+      "dependencies": "Uses the natural exponent operations on reals.",
+      "hypotheses": "k≥1 is the source guard and all three bases are positive.",
+      "nonvacuity": "All three powers are positive, so their reciprocal terms are defined by nonzero denominators.",
+      "quantifiers": "A single universal k is used in each of the three powers.",
+      "scope_and_credit": "Preserves the powered form of Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=1 simplifies the fraction to (9N²−1)/(N²−1), matching Theorem 1. At (2,1) both sides are 35/3.",
+      "clause": "inequality",
+      "conclusion": "The comparison is inclusive ≥ with the reciprocal-sum product on the left and the paper fraction on the right.",
+      "definitions": "With N=(n : ℝ), the numerator coefficients are 5, 2, 2 and the exponents are k, 2*k, 2*k. The sole outer denominator is (N^2−1)^k.",
+      "dependencies": "Uses ordered field arithmetic in ℝ.",
+      "hypotheses": "n≥2 guarantees N^2−1>0 and the arithmetic function powers are all positive.",
+      "nonvacuity": "The four denominators stay positive over the entire quantified domain.",
+      "quantifiers": "One inequality for each pair in the source domain.",
+      "scope_and_credit": "Matches the full Conjecture 1 display. Remark 1 states k=2 and k=3 as special cases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2, N−1=1 and N²−1=3.",
+      "clause": "real-domain",
+      "conclusion": "The real interpretation preserves the ordinary inequality between the rational expressions over the integer data.",
+      "definitions": "N embeds the same n into ℝ, so N±1 and N²−1 are evaluated in the ordered field.",
+      "dependencies": "Uses the natural-to-real cast and ordered real arithmetic.",
+      "hypotheses": "For n≥2, N−1≥1 and N²−1≥3.",
+      "nonvacuity": "No denominator in the bound vanishes.",
+      "quantifiers": "The natural argument n is cast at every admissible pair.",
+      "scope_and_credit": "The frozen manuscript states the real interpretation explicitly.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "635fee238a989781323655b91e4b3ce7adb134b1bb849ca8e32b7be230f60d84",
+  "repository": "lean4human/L4H-20261207-223401-A1F5-DimitrovReciprocalPowersConjecture1",
+  "reviewer_operation": "site-review-vt3m8X1asjphxKVwgxMd6X5COzshOzpNirHdxq-nz08",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read arXiv:2606.12484v1 §1 and §2 at the fixed HTML and PDF versions. Conjecture 1 has one quantified display: \\big(\\varphi^{k}(n)+\\psi^{k}(n)+\\sigma^{k}(n)\\big)\\left(\\frac{1}{\\varphi^{k}(n)}+\\frac{1}{\\psi^{k}(n)}+\\frac{1}{\\sigma^{k}(n)}\\right)\\geq\\frac{5(n^{2}-1)^{k}+2(n+1)^{2k}+2(n-1)^{2k}}{(n^{2}-1)^{k}}\\,.. The frozen README preserves all three function definitions, both guards, and the nonstrict comparison. The registered Target.lean matches those clauses by the natural embedding for positive integers and the real substitutions N=n, x=φ(n)^k, y=ψ(n)^k, z=σ(n)^k. The inclusive boundary and all denominators were checked. Theorem 1 and Remark 1 cover the indicated special cases in v1. The separate equality characterization in the later Lean work is outside the conjecture’s requested conclusion.",
+  "source_digest": "d00cedaaa8c644e3aab2d2676940de847335fd2ad5ffc26cfe14a9ea8ac28620",
+  "target_id": "proposition"
+}
