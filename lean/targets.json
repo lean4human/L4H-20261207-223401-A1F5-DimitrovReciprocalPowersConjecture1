@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-223401-A1F5-DimitrovReciprocalPowersConjecture1",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers n ≥ 2 and k ≥ 1, set a = φ(n), b = ψ(n), and c = σ(n). Let x = a^k, y = b^k, and z = c^k. Then (x + y + z) · (1 / x + 1 / y + 1 / z) ≥ (5 · (n^2 - 1)^k + 2 · (n + 1)^(2 · k) + 2 · (n - 1)^(2 · k)) / ((n^2 - 1)^k).",
+          "title": "Dimitrov’s Conjecture 1 on products of sums and reciprocal sums of powered arithmetic functions",
+          "value": "The lower bound controls products of sums and reciprocal sums of powered arithmetic functions uniformly in both the argument n and the exponent k."
+        },
+        "zh": {
+          "statement": "对任意整数 n ≥ 2、k ≥ 1，令 a = φ(n)、b = ψ(n)、c = σ(n)。取 x = a^k、y = b^k、z = c^k。则 (x + y + z) · (1 / x + 1 / y + 1 / z) ≥ (5 · (n^2 - 1)^k + 2 · (n + 1)^(2 · k) + 2 · (n - 1)^(2 · k)) / ((n^2 - 1)^k)。",
+          "title": "Dimitrov 关于三种算术函数幂的和与倒数和乘积的猜想 1",
+          "value": "这个下界对任意允许的 n 和指数 k 统一约束三种算术函数幂的和与倒数和乘积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. I. Dimitrov"
+        ],
+        "locator": "arXiv:2606.12484v1, §2, Conjecture 1.",
+        "path": "README.md",
+        "prior_credit": "S. I. Dimitrov proposed Conjecture 1 and proved k = 1 in Theorem 1. Remark 1 states the cases k = 2 and k = 3. The independent Lean development directed by Michael Mazur, with proof discovery and Lean formalization by OpenAI Codex as disclosed by the project, proves the full range.",
+        "revision": "2326e619fc43c27882c25809c528e99beb3e15ac",
+        "sha256": "d00cedaaa8c644e3aab2d2676940de847335fd2ad5ffc26cfe14a9ea8ac28620"
+      },
+      "state": "preparing",
+      "target_digest": "631410f809ecfd502ef367cde0bceef46a888913d2d725a38622f1c8234f6998"
+    }
+  }
 }
